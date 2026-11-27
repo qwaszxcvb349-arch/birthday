@@ -79,7 +79,7 @@ h1,h2{font-family:Amiri,Cairo,serif;margin:.2em 0}
 <h1 class="shine big">كل سنة وأنت طيب!</h1>
 <div class="stage" id="stage" title="اضغط تطفي الشموع"><div class="cake" id="cake"></div></div>
 <p class="wish" id="wish">اضغط على الكيكة واطفي الشموع</p>
-<div class="music" id="music"><button class="btn" id="play">🎵 شغّل أغنية Happy Birthday</button><span class="eq"><b></b><b></b><b></b><b></b></span><button class="btn alt" id="boom">🎆 احتفال كبير</button></div>
+<div class="music" id="music"><button class="btn" id="play">🎵 شغّل أغنية سنة حلوة يا جميل</button><span class="eq"><b></b><b></b><b></b><b></b></span><button class="btn alt" id="boom">🎆 احتفال كبير</button></div>
 <div class="lyric" id="lyric"></div>
 <div class="sec msg" id="letter">كل سنة وأنت طيب يا صاحبي، وكل سنة وأنت من الناس اللي وجودها في حياتي فرق بجد ❤️🎂<br><br>النهارده مش يوم عادي، النهارده يوم ميلاد شخص أتمنى له كل الخير والفرحة والنجاح اللي في الدنيا. أتمنى سنتك الجديدة تكون مليانة ضحك، وراحة بال، وأيام حلوة تعوّضك عن أي حاجة وحشة فاتت.<br><br>مهما الدنيا اتغيرت، أتمنى تفضل دايمًا بنفس روحك الحلوة، وأتمنى تشوف نفسك يومًا في المكان اللي بتحلم بيه، وتحقق كل حاجة نفسك فيها.<br><br>مش لازم الكلام يكون كتير علشان أوصف غلاوتك، بس يكفي إني أتمنى لك من قلبي إن كل أيامك تكون أحلى من اللي قبلها.<br><br><strong>كل سنة وأنت طيب يا صاحبي، وكل سنة وأنت بخير، وعقبال سنين كتير كلها فرحة ونجاح، وتفضل دايمًا صاحب اللحظات الحلوة ❤️🎉</strong></div>
 <div class="sec"><h2 class="shine">لحظات أصحاب</h2><div class="photos"><figure class="ph" data-tilt><svg viewBox="0 0 300 225"><defs><linearGradient id="gff9ec4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9ec4"/><stop offset="1" stop-color="#7a5bd6"/></linearGradient></defs><rect width="300" height="225" fill="url(#gff9ec4)"/><circle cx="240" cy="45" r="26" fill="#fff6c8" opacity=".9"/><ellipse cx="150" cy="205" rx="140" ry="22" fill="#0003"/>
@@ -156,30 +156,66 @@ $('stage').addEventListener('click',()=>{
  if(!c.classList.contains('out')){c.classList.add('out');$('wish').textContent='اتمنى أمنية... وكل سنة وأنت طيب';boom()}
  else{c.classList.remove('out');$('wish').textContent='الشموع اشتعلت تاني، اطفيها مرة كمان'}
 });
-/* ---------- Happy Birthday: synthesised, traditional public-domain tune ---------- */
+/* ---------- سنة حلوة يا جميل: the traditional Arabic birthday chant, synthesised in-page ---------- */
+/* same public-domain Happy Birthday melody, with the full Arabic words, sung through twice */
 let ctx=null,master=null,timers=[],isPlaying=false;
 function ctxInit(){if(!ctx){const A=window.AudioContext||window.webkitAudioContext;ctx=new A();master=ctx.createGain();master.gain.value=.55;master.connect(ctx.destination)}if(ctx.state==='suspended')ctx.resume()}
-const F={G4:392,A4:440,B4:494,C5:523,D5:587,E5:659,F5:698,G5:784,C4:262,F4:349,D4:294};
-const SONG=[['G4',.75],['G4',.25],['A4',1],['G4',1],['C5',1],['B4',2],
-['G4',.75],['G4',.25],['A4',1],['G4',1],['D5',1],['C5',2],
-['G4',.75],['G4',.25],['G5',1],['E5',1],['C5',1],['B4',1],['A4',2],
-['F5',.75],['F5',.25],['E5',1],['C5',1],['D5',1],['C5',3]];
-const WORDS=['Hap','py','birth','day','to','you','Hap','py','birth','day','to','you','Hap','py','birth','day','dear','my','friend','🎂','Hap','py','birth','day','to','you'];
+const F={D3:147,G3:196,A3:220,D4:294,E4:330,Fs4:370,G4:392,A4:440,B4:494,C5:523,D5:587};
+/* the classic 4-line chant in D major */
+const LINE1=[['D4',.75],['D4',.25],['E4',1],['D4',1],['G4',1],['Fs4',2]];
+const LINE2=[['D4',.75],['D4',.25],['E4',1],['D4',1],['A4',1],['G4',2]];
+const LINE3=[['D4',.75],['D4',.25],['D5',1],['B4',1],['G4',1],['Fs4',1],['E4',2]];
+const LINE4=[['C5',.75],['C5',.25],['B4',1],['G4',1],['A4',1],['G4',2]];
+const LINE4SLOW=[['C5',.75],['C5',.25],['B4',1.3],['G4',1.3],['A4',1.2],['G4',3]];
+/* one word shown per note; a word spans its notes */
+const W_A=['سَنة','سَنة','حِلوة','حِلوة','يا','جميل'];
+const W_B=['سَنة','سَنة','حِلوة','حِلوة','يا','حَبيبي','حَبيبي'];
+const BASS=['D3','G3','D3','G3'];
+const VERSE=[[LINE1,W_A],[LINE2,W_A],[LINE3,W_B],[LINE4,W_A]];
+const FINALE=[[LINE1,W_A],[LINE2,W_A],[LINE3,W_B],[LINE4SLOW,W_A]];
 function note(f,t,d){
  [[1,.5],[2,.18],[3,.07]].forEach(([m,a])=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type=m===1?'triangle':'sine';o.frequency.value=f*m;
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a,t+.02);g.gain.exponentialRampToValueAtTime(.0008,t+d*.95+.25);
   o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.4)});
 }
+function bass(f,t,d){
+ const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f;
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.3,t+.05);g.gain.exponentialRampToValueAtTime(.0008,t+d);
+ o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.3);
+}
+/* ---------- spoken/sung words: device speech synthesis with an Arabic voice, pitched with the melody ---------- */
+let voices=[],arVoice=null;
+function loadVoices(){if(!('speechSynthesis' in window))return;voices=speechSynthesis.getVoices();arVoice=voices.find(v=>/^ar([-_]|$)/i.test(v.lang))||voices.find(v=>/arab/i.test(v.name))||null}
+if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+function speakWord(w,freq){
+ if(!arVoice)return;
+ const u=new SpeechSynthesisUtterance(w);
+ u.voice=arVoice;u.lang=arVoice.lang;
+ u.pitch=Math.min(1.9,Math.max(.6,freq/300)); /* follow the melody's contour */
+ u.rate=.95;u.volume=1;
+ speechSynthesis.speak(u);
+}
 function playSong(){
  ctxInit();stopSong();isPlaying=true;document.body.classList.add('playing');$('music').classList.add('playing');$('play').textContent='⏸ إيقاف الأغنية';
- const beat=.6;let t=ctx.currentTime+.15,acc=0;
- SONG.forEach(([n,b],i)=>{note(F[n],t,b*beat);
-  const w=WORDS[i];timers.push(setTimeout(()=>{$('lyric').textContent=w},(t-ctx.currentTime)*1000));
-  if(i%6===0){note(F[i<12?'C4':'F4']/2,t,beat*3)}
-  t+=b*beat});
- timers.push(setTimeout(()=>{stopSong();$('lyric').textContent='كل سنة وأنت طيب!';boom()},(t-ctx.currentTime)*1000+400));
+ loadVoices();
+ const beat=.6;let t=ctx.currentTime+.2;
+ [VERSE,FINALE].forEach(lines=>{
+  lines.forEach(([line,words],li)=>{
+   const dur=line.reduce((s,x)=>s+x[1],0)*beat;
+   bass(F[BASS[li]],t,dur);
+   line.forEach(([n,b],i)=>{
+    note(F[n],t,b*beat);
+    const w=words[i],f=F[n],off=(t-ctx.currentTime)*1000;
+    timers.push(setTimeout(()=>{$('lyric').textContent=w},off));
+    if(arVoice)timers.push(setTimeout(()=>speakWord(w,f),off));
+    t+=b*beat;
+   });
+   t+=beat*.4; /* short breath between lines */
+  });
+ });
+ timers.push(setTimeout(()=>{stopSong();$('lyric').textContent='كل سنة وأنت طيب! 🎉';boom()},(t-ctx.currentTime)*1000+400));
 }
-function stopSong(){timers.forEach(clearTimeout);timers=[];isPlaying=false;$('music').classList.remove('playing');$('play').textContent='🎵 شغّل أغنية Happy Birthday';
+function stopSong(){timers.forEach(clearTimeout);timers=[];if('speechSynthesis' in window)speechSynthesis.cancel();isPlaying=false;document.body.classList.remove('playing');$('music').classList.remove('playing');$('play').textContent='🎵 شغّل أغنية سنة حلوة يا جميل';
  if(master){const m=master;master=ctx.createGain();master.gain.value=.55;master.connect(ctx.destination);m.disconnect()}}
 $('play').addEventListener('click',()=>{isPlaying?stopSong():playSong()});
 $('boom').addEventListener('click',boom);
